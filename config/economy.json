@@ -1,0 +1,679 @@
+{
+  "world": {
+    "width": 2200,
+    "height": 1400,
+    "roomCapacity": 50
+  },
+  "fish": {
+    "birthValue": 100,
+    "preyLossRatio": 0.2,
+    "predatorGainRatio": 0.15,
+    "burnRatio": 0.05,
+    "respawnFloor": true,
+    "maxSpeed": 260,
+    "aoiRadius": 700,
+    "radiusBase": 10,
+    "radiusGrowth": 8,
+    "radiusMax": 60
+  },
+  "items": {
+    "spawnIntervalMs": 2000,
+    "spawnPerTick": 2,
+    "maxPerRoom": 100,
+    "eatReachBonus": 24,
+    "tiers": [
+      {
+        "name": "plankton",
+        "value": 1,
+        "shape": "circle",
+        "color": "#8d6e63",
+        "weight": 55
+      },
+      {
+        "name": "shrimp",
+        "value": 5,
+        "shape": "triangle",
+        "color": "#ffb300",
+        "weight": 30
+      },
+      {
+        "name": "minnow",
+        "value": 25,
+        "shape": "square",
+        "color": "#26a69a",
+        "weight": 12
+      },
+      {
+        "name": "treasure",
+        "value": 125,
+        "shape": "diamond",
+        "color": "#ec407a",
+        "weight": 3
+      }
+    ]
+  },
+  "idle": {
+    "graceMs": 60000,
+    "decayPerHour": 0.001,
+    "tickMs": 5000,
+    "auditBucketMs": 300000,
+    "dormantAfterMs": 1200000
+  },
+  "caps": {
+    "emitPerFishPerDay": 9000000000000000.0
+  },
+  "tax": {
+    "holdingThreshold": 200,
+    "holdingPerDay": 0.05,
+    "flushBucketMs": 3600000
+  },
+  "antiAbuse": {
+    "preyCooldownMs": 86400000
+  },
+  "net": {
+    "heartbeatMs": 15000,
+    "pruneMs": 45000,
+    "moveSendMs": 100,
+    "port": 8090
+  },
+  "fed": {
+    "id": "tank-1",
+    "peers": [
+      "http://127.0.0.1:8092"
+    ],
+    "publicUrl": ""
+  },
+  "evolution": {
+    "enabled": true,
+    "thresholds": [
+      400,
+      1500,
+      5000,
+      15000
+    ],
+    "keepRatio": 0.3,
+    "forms": [
+      {
+        "name": "幼苗",
+        "color": "#9e9e9e",
+        "shape": "circle"
+      },
+      {
+        "name": "蓝鳍",
+        "color": "#2196f3",
+        "shape": "fish"
+      },
+      {
+        "name": "鱼王",
+        "color": "#ab47bc",
+        "shape": "dragon"
+      },
+      {
+        "name": "深渊",
+        "color": "#00acc1",
+        "shape": "dragon"
+      },
+      {
+        "name": "灵鱼",
+        "color": "#ff7043",
+        "shape": "dragon"
+      }
+    ]
+  },
+  "npc": {
+    "maxPerRoom": 12,
+    "spawnPerTick": 1,
+    "tickMs": 500,
+    "speed": 90,
+    "fleeSpeed": 130,
+    "fleeRadius": 260,
+    "valueMin": 40,
+    "valueMax": 400,
+    "lifetimeMs": 240000,
+    "gainRatio": 0.15,
+    "schools": {
+      "maxPerRoom": 4,
+      "maxSize": 5,
+      "joinRadius": 80,
+      "separation": 45,
+      "panicMs": 3000,
+      "panicSpeed": 1.6
+    }
+  },
+  "equip": {
+    "slots": {
+      "fin": {
+        "name": "鳍",
+        "costs": [
+          200,
+          600,
+          1800
+        ],
+        "speedBonusPerTier": 0.08
+      },
+      "scale": {
+        "name": "鳞",
+        "costs": [
+          200,
+          600,
+          1800
+        ],
+        "gainBonusPerTier": 0.1
+      },
+      "shell": {
+        "name": "壳",
+        "costs": [
+          200,
+          600,
+          1800
+        ],
+        "lossReducePerTier": 0.15
+      }
+    }
+  },
+  "party": {
+    "maxSize": 4,
+    "escortRadius": 600,
+    "escortGainBonus": 0.2
+  },
+  "spec": {
+    "enabled": true
+  },
+  "unit": {
+    "symbol": "DYU",
+    "name": "大鱼值",
+    "decimals": 4
+  },
+  "accrual": {
+    "perHour": 60,
+    "flushMs": 900000,
+    "minFlush": 1
+  },
+  "titleBonus": 200,
+  "donation": {
+    "charityShare": 0.9,
+    "charityAddress": "0x0000000000000000000000000000000000000000",
+    "min": 10,
+    "panelEnabled": false
+  },
+  "skins": {
+    "dropChance": 0.35,
+    "tiers": [
+      {
+        "id": "common",
+        "name": "普通",
+        "stars": 1,
+        "weight": 50,
+        "points": 1,
+        "color": "#9e9e9e",
+        "pattern": "plain",
+        "glow": 0
+      },
+      {
+        "id": "fine",
+        "name": "优良",
+        "stars": 1,
+        "weight": 27,
+        "points": 2,
+        "color": "#4caf50",
+        "pattern": "spotted",
+        "glow": 0
+      },
+      {
+        "id": "rare",
+        "name": "稀有",
+        "stars": 2,
+        "weight": 14,
+        "points": 5,
+        "color": "#2196f3",
+        "pattern": "striped",
+        "glow": 4
+      },
+      {
+        "id": "epic",
+        "name": "史诗",
+        "stars": 3,
+        "weight": 6,
+        "points": 15,
+        "color": "#9c27b0",
+        "pattern": "metal",
+        "glow": 8
+      },
+      {
+        "id": "legendary",
+        "name": "传说",
+        "stars": 4,
+        "weight": 2.5,
+        "points": 50,
+        "color": "#ff9800",
+        "pattern": "flame",
+        "glow": 12
+      },
+      {
+        "id": "mythic",
+        "name": "神话",
+        "stars": 5,
+        "weight": 0.45,
+        "points": 150,
+        "color": "#e91e63",
+        "pattern": "prism",
+        "glow": 16
+      },
+      {
+        "id": "secret",
+        "name": "??",
+        "stars": 5,
+        "weight": 0.05,
+        "points": 500,
+        "color": "#ffffff",
+        "pattern": "prism",
+        "glow": 20,
+        "hidden": true
+      }
+    ],
+    "achievementSkins": {
+      "first-evolve": "rare",
+      "survive-7d": "epic",
+      "items-100": "fine",
+      "pred-5": "legendary"
+    },
+    "dupComp": {
+      "common": 10,
+      "fine": 25,
+      "rare": 60,
+      "epic": 150,
+      "legendary": 400,
+      "mythic": 1000,
+      "secret": 3000
+    },
+    "mutationRate": 0.12,
+    "mutations": [
+      {
+        "id": "albino",
+        "name": "白变",
+        "weight": 2.5,
+        "pointsMult": 2,
+        "tint": "#f5f5f5",
+        "glowAdd": 4
+      },
+      {
+        "id": "melanistic",
+        "name": "墨变",
+        "weight": 2.5,
+        "pointsMult": 2,
+        "tint": "#263238",
+        "glowAdd": 4
+      },
+      {
+        "id": "biolum",
+        "name": "荧光",
+        "weight": 2,
+        "pointsMult": 3,
+        "tint": "#80deea",
+        "glowAdd": 10
+      },
+      {
+        "id": "golden",
+        "name": "鎏金",
+        "weight": 1.5,
+        "pointsMult": 4,
+        "tint": "#ffd54f",
+        "glowAdd": 8
+      },
+      {
+        "id": "ghost",
+        "name": "幽灵",
+        "weight": 1.5,
+        "pointsMult": 3,
+        "tint": "#b3e5fc",
+        "glowAdd": 6,
+        "alpha": 0.55
+      }
+    ]
+  },
+  "eco": {
+    "species": [
+      {
+        "id": "phyto",
+        "name": "浮游植物",
+        "trophic": 1,
+        "rarity": "common",
+        "value": 1,
+        "weight": 30,
+        "shape": "dot",
+        "color": "#7cb342"
+      },
+      {
+        "id": "algae",
+        "name": "漂浮藻",
+        "trophic": 1,
+        "rarity": "common",
+        "value": 2,
+        "weight": 20,
+        "shape": "frond",
+        "color": "#558b2f"
+      },
+      {
+        "id": "seagrass",
+        "name": "海草叶",
+        "trophic": 1,
+        "rarity": "fine",
+        "value": 2,
+        "weight": 10,
+        "shape": "frond",
+        "color": "#33691e"
+      },
+      {
+        "id": "diatom",
+        "name": "硅藻",
+        "trophic": 1,
+        "rarity": "common",
+        "value": 1,
+        "weight": 18,
+        "shape": "dot",
+        "color": "#d4a017",
+        "move": "drift"
+      },
+      {
+        "id": "kelp",
+        "name": "海带",
+        "trophic": 1,
+        "rarity": "fine",
+        "value": 3,
+        "weight": 10,
+        "shape": "frond",
+        "color": "#6b8e23",
+        "move": "drift",
+        "lifetimeMs": 300000
+      },
+      {
+        "id": "coralline",
+        "name": "珊瑚藻",
+        "trophic": 1,
+        "rarity": "fine",
+        "value": 3,
+        "weight": 8,
+        "shape": "dot",
+        "color": "#f06292",
+        "move": "static",
+        "lifetimeMs": 600000
+      },
+      {
+        "id": "copepod",
+        "name": "挠足类",
+        "trophic": 2,
+        "rarity": "common",
+        "value": 4,
+        "weight": 20,
+        "shape": "dot",
+        "color": "#ffb300",
+        "eats": [
+          "phyto",
+          "algae"
+        ]
+      },
+      {
+        "id": "krill",
+        "name": "磷虾",
+        "trophic": 2,
+        "rarity": "fine",
+        "value": 6,
+        "weight": 15,
+        "shape": "dot",
+        "color": "#ff8f00",
+        "eats": [
+          "phyto"
+        ]
+      },
+      {
+        "id": "urchin",
+        "name": "海胆",
+        "trophic": 2,
+        "rarity": "fine",
+        "value": 6,
+        "weight": 10,
+        "shape": "spike",
+        "color": "#6d4c41",
+        "eats": [
+          "algae",
+          "seagrass",
+          "kelp"
+        ]
+      },
+      {
+        "id": "rabbitfish",
+        "name": "兔鱼",
+        "trophic": 2,
+        "rarity": "rare",
+        "value": 8,
+        "weight": 8,
+        "shape": "fish",
+        "color": "#90a4ae",
+        "eats": [
+          "seagrass"
+        ]
+      },
+      {
+        "id": "amphipod",
+        "name": "端足类",
+        "trophic": 2,
+        "rarity": "common",
+        "value": 4,
+        "weight": 14,
+        "shape": "dot",
+        "color": "#aed581",
+        "move": "drift",
+        "eats": [
+          "phyto",
+          "diatom"
+        ]
+      },
+      {
+        "id": "snail",
+        "name": "海螺",
+        "trophic": 2,
+        "rarity": "fine",
+        "value": 5,
+        "weight": 10,
+        "shape": "shell",
+        "color": "#d7ccc8",
+        "move": "crawl",
+        "speedMul": 0.35,
+        "lifetimeMs": 240000,
+        "eats": [
+          "algae",
+          "seagrass",
+          "kelp",
+          "coralline"
+        ]
+      },
+      {
+        "id": "oyster",
+        "name": "牡蛎",
+        "trophic": 2,
+        "rarity": "fine",
+        "value": 6,
+        "weight": 8,
+        "shape": "shell",
+        "color": "#a1887f",
+        "move": "static",
+        "lifetimeMs": 480000,
+        "eats": [
+          "phyto",
+          "diatom"
+        ]
+      },
+      {
+        "id": "fry",
+        "name": "仔稚鱼",
+        "trophic": 2,
+        "rarity": "rare",
+        "value": 8,
+        "weight": 8,
+        "shape": "fish",
+        "color": "#cfd8dc",
+        "move": "drift",
+        "speedMul": 1.6,
+        "lifetimeMs": 150000,
+        "eats": [
+          "phyto",
+          "diatom"
+        ]
+      },
+      {
+        "id": "lanternfish",
+        "name": "灯笼鱼",
+        "trophic": 3,
+        "rarity": "rare",
+        "value": 20,
+        "weight": 12,
+        "shape": "fish",
+        "color": "#4fc3f7",
+        "eats": [
+          "copepod",
+          "krill",
+          "amphipod"
+        ]
+      },
+      {
+        "id": "cleaner",
+        "name": "清洁虾",
+        "trophic": 3,
+        "rarity": "rare",
+        "value": 22,
+        "weight": 8,
+        "shape": "dot",
+        "color": "#ef5350",
+        "eats": [
+          "algae",
+          "coralline"
+        ]
+      },
+      {
+        "id": "cuttlefish",
+        "name": "乌贼",
+        "trophic": 3,
+        "rarity": "epic",
+        "value": 26,
+        "weight": 8,
+        "shape": "fish",
+        "color": "#b39ddb",
+        "eats": [
+          "krill",
+          "copepod",
+          "fry"
+        ]
+      },
+      {
+        "id": "parrot",
+        "name": "鹦嘴鱼",
+        "trophic": 3,
+        "rarity": "epic",
+        "value": 28,
+        "weight": 6,
+        "shape": "fish",
+        "color": "#26a69a",
+        "eats": [
+          "urchin",
+          "coralline"
+        ]
+      },
+      {
+        "id": "grouper",
+        "name": "石斑鱼",
+        "trophic": 4,
+        "rarity": "epic",
+        "value": 80,
+        "weight": 5,
+        "shape": "fish",
+        "color": "#8d6e63",
+        "eats": [
+          "lanternfish",
+          "parrot"
+        ]
+      },
+      {
+        "id": "reefshark",
+        "name": "礁鲨",
+        "trophic": 4,
+        "rarity": "legendary",
+        "value": 110,
+        "weight": 3,
+        "shape": "fish",
+        "color": "#78909c",
+        "eats": [
+          "parrot",
+          "rabbitfish"
+        ]
+      },
+      {
+        "id": "tunajuv",
+        "name": "金枪鱼幼鱼",
+        "trophic": 4,
+        "rarity": "legendary",
+        "value": 120,
+        "weight": 2,
+        "shape": "fish",
+        "color": "#546e7a",
+        "eats": [
+          "lanternfish",
+          "cuttlefish"
+        ]
+      },
+      {
+        "id": "cryptorare",
+        "name": "加密稀有",
+        "trophic": 2,
+        "rarity": "legendary",
+        "value": 100,
+        "weight": 0,
+        "shape": "fish",
+        "color": "#00e5ff",
+        "move": "drift",
+        "speedMul": 1.2
+      }
+    ],
+    "dietByForm": [
+      2,
+      3,
+      4
+    ],
+    "quotas": {
+      "1": 20,
+      "2": 13,
+      "3": 8,
+      "4": 4
+    },
+    "orgTickMs": 700,
+    "orgPredationChance": 0.25,
+    "orgPredRadius": 60,
+    "maxPerRoom": 45,
+    "lifetimeByTrophic": {
+      "1": 240000,
+      "2": 180000,
+      "3": 150000,
+      "4": 150000
+    },
+    "orgSpeed": {
+      "base": 20,
+      "perValue": 0.7,
+      "max": 120
+    }
+  },
+  "sprint": {
+    "mult": 1.9,
+    "durationMs": 2500,
+    "cooldownMs": 20000
+  },
+  "rare": {
+    "enabled": true,
+    "epochMs": 30000,
+    "chancePct": 25,
+    "majorBonus": 1000,
+    "followRadius": 300,
+    "followShareBp": 2000,
+    "followCap": 5,
+    "speciesId": "cryptorare",
+    "recordsFile": "tank-records.jsonl"
+  }
+}

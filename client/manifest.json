@@ -1,0 +1,12 @@
+{
+  "name": "大鱼成长",
+  "short_name": "大鱼成长",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#02121f",
+  "theme_color": "#062a4a",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

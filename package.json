@@ -1,0 +1,22 @@
+{
+  "name": "dayu-grow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "大鱼成长 · 2D 多人链上游戏(Phase 1 无链版) · All rights reserved",
+  "license": "MIT",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "probe": "node scripts/probe.js",
+    "verify-audit": "node scripts/verify-audit.js"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "chai": "^6.3.0"
+  }
+}

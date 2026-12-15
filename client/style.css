@@ -1,0 +1,183 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #02121f; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+#game { position: fixed; inset: 0; touch-action: none; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+#hudTop {
+  position: absolute; top: 8px; left: 8px; right: 8px;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  font-size: 13px; color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+#hudTop button { pointer-events: auto; }
+#hudValueBox {
+  position: absolute; top: 40px; left: 12px;
+  display: flex; align-items: baseline; gap: 8px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+}
+#hudValue { font-size: 34px; font-weight: 800; }
+#hudTier { font-size: 14px; color: rgba(255,255,255,0.75); }
+#hudHint {
+  position: absolute; bottom: 10px; left: 0; right: 0;
+  text-align: center; font-size: 12px; color: rgba(255,255,255,0.45);
+}
+#fedBar {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; pointer-events: auto; width: min(420px, 80vw);
+}
+#fedBar input {
+  flex: 1; background: rgba(0,20,35,0.7); color: #cfe; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 6px 10px; font-size: 13px;
+}
+
+button {
+  background: rgba(255,255,255,0.12); color: #fff;
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 6px;
+  padding: 5px 12px; font-size: 13px; cursor: pointer;
+}
+button:active { background: rgba(255,255,255,0.25); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+#backupModal {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(0,10,20,0.92);
+  display: flex; align-items: center; justify-content: center;
+}
+#backupCard {
+  background: #0a2a44; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 24px; max-width: 560px; width: calc(100% - 32px);
+  color: #fff; max-height: 90vh; overflow-y: auto;
+}
+#backupCard h2 { margin-bottom: 12px; font-size: 20px; }
+#backupCard p { margin-bottom: 10px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+#backupCard b { color: #ffb300; }
+#backupCard textarea {
+  width: 100%; font-size: 11px; font-family: monospace;
+  background: #061c30; color: #9fd; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 8px; margin-bottom: 10px; word-break: break-all;
+}
+#backupCard .row { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; font-size: 13px; }
+#backupCard .importBox { border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 10px; margin-bottom: 14px; }
+#backupCard .importBox .small { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+#backupCard .importBox textarea { margin-bottom: 6px; }
+#backupCard #startBtn { width: 100%; padding: 10px; font-size: 16px; background: #1b5e20; border-color: #4caf50; }
+
+#transferModal {
+  position: fixed; inset: 0; z-index: 11;
+  background: rgba(0,10,20,0.92);
+  display: flex; align-items: center; justify-content: center;
+}
+#transferCard {
+  background: #0a2a44; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 20px; max-width: 520px; width: calc(100% - 32px);
+  color: #fff;
+}
+#transferCard h2 { font-size: 18px; margin-bottom: 10px; }
+#transferCard p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.85); margin-bottom: 8px; }
+#transferCard .small { font-size: 12px; color: rgba(255,255,255,0.6); }
+#transferCard b { color: #ffb300; word-break: break-all; }
+#transferCard input {
+  width: 100%; background: #061c30; color: #9fd; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 8px; font: 12px monospace; margin-bottom: 10px;
+}
+#transferCard .row { display: flex; gap: 10px; margin-bottom: 8px; }
+#tfStatus { min-height: 18px; }
+
+#questsModal {
+  position: fixed; inset: 0; z-index: 12;
+  background: rgba(0,10,20,0.92);
+  display: flex; align-items: center; justify-content: center;
+}
+#questsCard {
+  background: #0a2a44; border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 20px; max-width: 480px; width: calc(100% - 32px);
+  color: #fff; max-height: 86vh; overflow-y: auto;
+}
+#questsCard h2 { font-size: 17px; margin-bottom: 12px; }
+#questsCard .small { font-size: 12px; color: rgba(255,255,255,0.6); }
+.qsItem { border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.qsItem .prog { flex: 1; font-size: 13px; }
+.qsItem .bar { height: 6px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.qsItem .bar i { display: block; height: 100%; background: #4caf50; }
+.qsItem button { flex-shrink: 0; }
+.qsItem.done button { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+#chatPanel {
+  position: fixed; left: 10px; bottom: 60px; z-index: 9;
+  width: min(340px, 60vw); pointer-events: auto;
+  background: rgba(0,10,20,0.55); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 8px; color: #fff;
+}
+#chatLog { max-height: 180px; overflow-y: auto; font-size: 12px; line-height: 1.5; margin-bottom: 6px; }
+#chatLog .me { color: #ffd54f; }
+#chatLog .other { color: #b3e5fc; }
+#chatLog .sys { color: rgba(255, 255, 255, 0.8); }
+#chatLog .sysRare { color: #ffd54f; font-weight: 700; }
+#chatRow { display: flex; gap: 6px; }
+#chatRow input { flex: 1; background: rgba(0,20,35,0.8); color: #cfe; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+
+#lbPanel {
+  position: fixed; right: 10px; top: 40px; z-index: 9;
+  width: min(300px, 70vw); pointer-events: auto;
+  background: rgba(0,10,20,0.75); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; padding: 12px; color: #fff;
+}
+#lbPanel h3 { font-size: 15px; margin-bottom: 8px; }
+#lbList { font-size: 12px; line-height: 1.7; }
+#lbList .row { display: flex; justify-content: space-between; gap: 8px; }
+#lbList .row.me { color: #ffd54f; }
+#lbSelf { margin: 8px 0; color: rgba(255,255,255,0.7); }
+
+/* 构建版本号角标(诊断:确认端上跑的是哪份 bundle) */
+#buildTag {
+  position: fixed; right: 10px; top: 44px; z-index: 40; pointer-events: none;
+  font-size: 10px; color: rgba(255, 255, 255, 0.4);
+}
+/* 移动端加速按钮(触屏设备显示;桌面用 Shift 键) */
+#sprintBtn {
+  position: fixed; right: 14px; bottom: 180px; z-index: 9;
+  width: 64px; height: 64px; border-radius: 50%; display: none;
+  background: rgba(0, 229, 255, 0.16); border: 1px solid rgba(0, 229, 255, 0.55);
+  color: #00e5ff; font-size: 14px; font-weight: 700; pointer-events: auto; touch-action: none;
+}
+#sprintBtn.cd { opacity: 0.45; }
+#sprintBtn.on { background: rgba(124, 252, 0, 0.22); border-color: rgba(124, 252, 0, 0.6); color: #7cfc00; }
+
+.sidePanel {
+  position: fixed; left: 10px; top: 40px; z-index: 9;
+  width: min(320px, 75vw); pointer-events: auto;
+  background: rgba(0,10,20,0.8); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px; padding: 12px; color: #fff;
+}
+.sidePanel h3 { font-size: 14px; margin-bottom: 8px; }
+.sidePanel .small { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 6px; }
+
+/* 按键状态指示(键是否被识别自查;逻辑见 game.js keyDebug()) */
+#keyDebug {
+  position: fixed; left: 12px; bottom: 12px; z-index: 40;
+  font-size: 13px; color: #ffd54f; background: rgba(0,0,0,0.45);
+  padding: 3px 10px; border-radius: 8px; opacity: 0; transition: opacity .25s;
+  pointer-events: none;
+}
+
+/* 稀有生物/物资全屏提示(2026-12-15) */
+#rareBanner {
+  position: fixed; top: 22%; left: 50%; transform: translateX(-50%) scale(.85);
+  z-index: 60; pointer-events: none; opacity: 0;
+  font-size: 20px; font-weight: 700; color: #fff;
+  background: rgba(0, 10, 20, .78); border: 1px solid #fff; border-radius: 12px;
+  padding: 10px 22px; white-space: nowrap;
+}
+#rareBanner.show { animation: rarePop 3.2s ease forwards; }
+@keyframes rarePop {
+  0% { opacity: 0; transform: translateX(-50%) scale(.85); }
+  12% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+  20% { transform: translateX(-50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(.95); }
+}
+/* 加速键状态 chip(左下,按键指示器上方) */
+#sprintChip {
+  position: fixed; left: 12px; bottom: 40px; z-index: 40; pointer-events: none;
+  font-size: 12px; color: #fff; background: rgba(0, 0, 0, .45);
+  padding: 3px 10px; border-radius: 8px; opacity: .55;
+}

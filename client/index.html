@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>大鱼成长</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#062a4a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" style="display:none">
+    <div id="hudTop">
+      <span id="hudConn">○ 连接中…</span>
+      <span id="hudRoom">房间 -</span>
+      <span id="hudOnline">在线 -</span>
+      <span id="hudChain">链 -</span>
+      <span>今日额度 <b id="hudEmit">0/2000</b></span>
+      <button id="hudEvolve" style="display:none">进化</button>
+      <button id="hudChat">聊天</button>
+      <button id="hudEquip">装备</button>
+      <button id="hudAch">成就</button>
+      <button id="hudFriend">好友</button>
+      <button id="hudDon">捐赠</button>
+      <button id="hudSkin">皮肤</button>
+      <button id="hudGuide">引导</button>
+      <button id="hudParty">组队</button>
+      <button id="hudSpec">观战</button>
+      <button id="hudLb">排行榜</button>
+      <button id="hudQuests">任务</button>
+      <button id="hudAccount">账号</button>
+      <button id="showKeyBtn">密钥</button>
+      <button id="hudTanks">鱼缸</button>
+    </div>
+    <div id="hudValueBox">
+      <span id="hudValue">100</span>
+      <span id="hudTier">幼苗</span>
+    </div>
+    <div id="hudHint">方向键/WASD 游动 · 鼠标点击捕食/窗口 · 手机用摇杆 · 吃形状物品涨价值</div>
+    <div id="keyDebug"></div>
+    <div id="rareBanner"></div>
+    <div id="sprintChip">加速就绪(Shift)</div>
+    <div id="fedBar">
+      <input id="fedInput" placeholder="向所有鱼缸发布公告…" maxlength="120">
+      <button id="fedSend">发送</button>
+    </div>
+  </div>
+
+  <div id="backupModal" style="display:none">
+    <div id="backupCard">
+      <h2>🐟 欢迎加入大鱼成长</h2>
+      <p>你的账号 = 下面这串<b>密钥</b>。它就是你的一切:<b>丢了无法找回,泄露会被盗走</b>。</p>
+      <p>请立即备份(抄写/截图/存到安全地方):</p>
+      <textarea id="keyText" readonly rows="5"></textarea>
+      <div class="row">
+        <button id="copyKeyBtn">复制</button>
+        <label><input type="checkbox" id="confirmSave"> 我已妥善保存密钥</label>
+      </div>
+      <div class="importBox">
+        <p class="small">已有备份?粘贴备份 JSON 导入(恢复账号):</p>
+        <textarea id="importText" rows="2" placeholder='{"skB64":"...","pkB64":"..."}'></textarea>
+        <button id="importBtn">从备份导入</button>
+      </div>
+      <button id="startBtn" disabled>开始游戏</button>
+    </div>
+  </div>
+
+  <div id="transferModal" style="display:none">
+    <div id="transferCard">
+      <h2>账号转移(99.9% 继承,0.1% 烧毁)</h2>
+      <p>你的地址:<b id="tfAddr">-</b></p>
+      <p class="small">转移后你的角色归接收方,并<b>继承 99.9% 的账号价值(0.1% 链上烧毁,sink)</b>;你这边的会话将被踢下线且无法重连。接收方必须是一个<b>从未玩过游戏的新地址</b>(新密钥)。</p>
+      <input id="tfTo" placeholder="接收方地址 0x…(40 位 hex)" spellcheck="false">
+      <div class="row">
+        <button id="tfStart">发起转移</button>
+        <button id="tfCancel">关闭</button>
+      </div>
+      <p id="tfStatus" class="small"></p>
+      <div style="margin-top:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px">
+        <div class="small">头顶心情(≤10 字,支持表情)</div>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <input id="moodInput" maxlength="30" placeholder="说点什么" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+          <button id="moodSave">设置</button>
+        </div>
+        <div id="moodChips" style="margin-top:4px"></div>
+      </div>
+      <div style="margin-top:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px">
+        <div class="small">账号交易(同意即完全继承彼此)</div>
+        <div id="tradeList" style="margin-top:4px"></div>
+      </div>
+      <div style="margin-top:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px">
+        <div class="small">割肉(单向部分赠与,百分比可选)</div>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <select id="giftTarget" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px"></select>
+          <input id="giftPct" type="number" min="1" max="100" value="50" style="width:64px;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+          <button id="giftSend">割肉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tradeOfferPop" style="display:none;position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:70;background:rgba(0,10,20,.92);border:1px solid #ffd54f;border-radius:10px;padding:14px 18px;text-align:center">
+    <div id="tradeOfferTxt" style="margin-bottom:10px"></div>
+    <button id="tradeAccept">接受</button>
+    <button id="tradeDecline">拒绝</button>
+  </div>
+
+  <div id="chatPanel" style="display:none">
+    <div id="chatLog"></div>
+    <div id="chatRow">
+      <input id="chatInput" placeholder="房间聊天…" maxlength="120">
+      <button id="chatSend">发送</button>
+    </div>
+  </div>
+
+  <div id="lbPanel" style="display:none">
+    <h3>排行榜 <span id="lbTotal" class="small"></span> <button id="lbGlobalBtn" style="padding:1px 8px;font-size:11px">全局榜</button></h3>
+    <div id="lbList"></div>
+    <div id="lbGlobal" style="display:none"></div>
+    <div id="lbSelf" class="small"></div>
+    <button id="lbClose">关闭</button>
+  </div>
+
+  <div id="equipPanel" class="sidePanel" style="display:none">
+    <h3>装备(价值 burn sink)</h3>
+    <div id="equipList"></div>
+    <div class="small">鳍=速度 · 鳞=捕食收益 · 壳=减少被吃损失</div>
+  </div>
+
+  <div id="partyPanel" class="sidePanel" style="display:none">
+    <h3>组队</h3>
+    <div id="partyList"></div>
+    <div class="row" style="display:flex;gap:6px;margin-top:8px">
+      <input id="partyTo" placeholder="邀请地址 0x…" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+      <button id="partyInviteBtn">邀请</button>
+    </div>
+    <div class="row" style="display:flex;gap:6px;margin-top:6px">
+      <button id="partyAccept" style="display:none">接受邀请</button>
+      <button id="partyLeave">离队</button>
+    </div>
+    <div class="small">同队近距离=护航加成(捕食收益+20%)</div>
+  </div>
+
+  <div id="specPanel" class="sidePanel" style="display:none">
+    <h3>观战</h3>
+    <div class="row" style="display:flex;gap:6px">
+      <input id="specTo" placeholder="目标地址 0x…" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+      <button id="specGo">观战</button>
+      <button id="specStop">退出</button>
+    </div>
+    <div class="small">观战时只看该房间,自己的鱼原地不动</div>
+  </div>
+
+  <div id="skinPanel" class="sidePanel" style="display:none">
+    <h3>皮肤收藏</h3>
+    <div id="skinList"></div>
+  </div>
+
+  <div id="tankPanel" class="sidePanel" style="display:none">
+    <h3>鱼缸出口 <span class="small">(自由换塘)</span></h3>
+    <div id="tankList"></div>
+    <button id="tankClose">关闭</button>
+  </div>
+
+  <div id="donPanel" class="sidePanel" style="display:none">
+    <h3>善意捐赠台账</h3>
+    <div id="donTotals" class="small"></div>
+    <div class="row" style="display:flex;gap:6px;margin-top:8px">
+      <input id="donAmt" type="number" min="1" placeholder="捐赠数额" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+      <button id="donBtn">捐赠</button>
+    </div>
+    <div id="donList" style="margin-top:8px"></div>
+    <div class="small">捐赠仅游戏内善意支持;公益执行需法域合规资质,台账公开可查</div>
+  </div>
+
+  <div id="friendPanel" class="sidePanel" style="display:none">
+    <h3>好友</h3>
+    <div id="friendList"></div>
+    <div class="row" style="display:flex;gap:6px;margin-top:8px">
+      <input id="friendTo" placeholder="添加地址 0x…" style="flex:1;background:#061c30;color:#9fd;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:5px">
+      <button id="friendAdd">添加</button>
+    </div>
+  </div>
+
+  <canvas id="minimap" width="150" height="150" style="position:fixed;right:10px;bottom:10px;z-index:8;border:1px solid rgba(255,255,255,0.15);border-radius:8px;pointer-events:none"></canvas>
+  <div id="buildTag"></div>
+  <button id="sprintBtn">加速</button>
+
+  <div id="achPanel" class="sidePanel" style="display:none">
+    <h3>成就</h3>
+    <div id="achList"></div>
+  </div>
+
+  <div id="guidePanel" class="sidePanel" style="display:none">
+    <h3>新手引导</h3>
+    <div id="guideList"></div>
+  </div>
+
+  <div id="questsModal" style="display:none">
+    <div id="questsCard">
+      <h2>每日任务 <span id="qsDay" class="small"></span></h2>
+      <div id="qsList"></div>
+      <p class="small">奖励计入当日排放额度(日帽);成就头衔终身有效,纯展示。</p>
+      <button id="qsClose">关闭</button>
+    </div>
+  </div>
+
+  <script src="identity.js"></script>
+  <script src="net.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

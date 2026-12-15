@@ -1,0 +1,78 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "/home/sun/桌面/大鱼成长-游戏/contracts/CharacterRegistry.sol": {
+      "lastModificationDate": 1797328407038,
+      "contentHash": "c14c8541b517cd9d8aae3fd26d222051",
+      "sourceName": "contracts/CharacterRegistry.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "CharacterRegistry",
+        "ICoinLedger"
+      ]
+    },
+    "/home/sun/桌面/大鱼成长-游戏/contracts/CoinLedger.sol": {
+      "lastModificationDate": 1797303503730,
+      "contentHash": "7a98f2bbc29ca1350787a2c2e64bb207",
+      "sourceName": "contracts/CoinLedger.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "evmVersion": "paris",
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.20"
+      ],
+      "artifacts": [
+        "CoinLedger"
+      ]
+    }
+  }
+}
